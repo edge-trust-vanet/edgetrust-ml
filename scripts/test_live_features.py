@@ -106,7 +106,7 @@ def main():
     ]
 
     # Look for available trained models
-    model_files = [f for f in os.listdir(MODELS_DIR) if f.endswith('.pkl') and f != 'scaler.pkl' and f != 'vanet_scaler.pkl'] if os.path.exists(MODELS_DIR) else []
+    model_files = [f for f in os.listdir(MODELS_DIR) if f.endswith('.pkl') and not f.endswith('scaler.pkl')] if os.path.exists(MODELS_DIR) else []
 
     if not model_files:
         print(f"\n[WARN] No trained models found in {MODELS_DIR}.")
@@ -166,6 +166,9 @@ def main():
         try:
             m = joblib.load(mpath)
         except Exception:
+            continue
+
+        if not hasattr(m, 'predict'):
             continue
 
         # Check if feature count matches model expectations
