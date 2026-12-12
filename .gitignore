@@ -20,3 +20,4 @@ cpp/bench.o
 cpp/edgetrust_models.h
 data/raw_veremi/
 data/veremi_extracted.csv
+data/veremi_extension_mixall.csv.gz
