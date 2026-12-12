@@ -1,0 +1,135 @@
+{
+ "train_runs": 80,
+ "train_messages": 2151540,
+ "train_malicious": 761733,
+ "test_runs": 20,
+ "test_messages": 191859,
+ "models": {
+  "Random_Forest": {
+   "precision": 99.89,
+   "recall": 78.9,
+   "f1": 88.16,
+   "roc_auc": 93.07,
+   "false_alarm_rate": 0.04
+  },
+  "Decision_Tree": {
+   "precision": 99.84,
+   "recall": 77.87,
+   "f1": 87.5,
+   "roc_auc": 91.23,
+   "false_alarm_rate": 0.06
+  },
+  "LightGBM": {
+   "precision": 99.86,
+   "recall": 84.25,
+   "f1": 91.4,
+   "roc_auc": 93.41,
+   "false_alarm_rate": 0.06
+  }
+ },
+ "per_scenario": {
+  "Random_Forest": {
+   "Eval_Dense": 89.32,
+   "Eval_Medium": 85.41,
+   "Eval_RushHour": 88.18,
+   "Eval_Sparse": 84.18
+  },
+  "Decision_Tree": {
+   "Eval_Dense": 88.63,
+   "Eval_Medium": 85.1,
+   "Eval_RushHour": 87.32,
+   "Eval_Sparse": 84.14
+  },
+  "LightGBM": {
+   "Eval_Dense": 92.02,
+   "Eval_Medium": 87.6,
+   "Eval_RushHour": 91.89,
+   "Eval_Sparse": 88.28
+  }
+ },
+ "per_attack": {
+  "Random_Forest": {
+   "AccelMultiplication": 0.0,
+   "Benign": 0.04,
+   "Blackhole": 88.5,
+   "ConstPosOffset": 77.18,
+   "ConstSpeedOffset": 99.97,
+   "DataReplay": 100.0,
+   "DoSFlood": 99.72,
+   "FeignedBraking": 0.05,
+   "PosMirroring": 17.57,
+   "RandomPosOffset": 99.86,
+   "RandomSpeedOffset": 87.76,
+   "ReversedHeading": 0.0,
+   "SuddenConstSpeed": 89.8,
+   "SuddenStop": 45.01,
+   "SybilPhantom": 96.01,
+   "TimeDelay": 99.62,
+   "ZeroSpeedReport": 55.44
+  },
+  "Decision_Tree": {
+   "AccelMultiplication": 0.04,
+   "Benign": 0.06,
+   "Blackhole": 87.76,
+   "ConstPosOffset": 74.96,
+   "ConstSpeedOffset": 99.97,
+   "DataReplay": 100.0,
+   "DoSFlood": 99.72,
+   "FeignedBraking": 0.0,
+   "PosMirroring": 21.12,
+   "RandomPosOffset": 99.63,
+   "RandomSpeedOffset": 86.38,
+   "ReversedHeading": 0.0,
+   "SuddenConstSpeed": 71.5,
+   "SuddenStop": 49.05,
+   "SybilPhantom": 96.18,
+   "TimeDelay": 99.58,
+   "ZeroSpeedReport": 50.38
+  },
+  "LightGBM": {
+   "AccelMultiplication": 0.0,
+   "Benign": 0.06,
+   "Blackhole": 90.27,
+   "ConstPosOffset": 96.12,
+   "ConstSpeedOffset": 99.97,
+   "DataReplay": 99.94,
+   "DoSFlood": 99.72,
+   "FeignedBraking": 0.0,
+   "PosMirroring": 76.45,
+   "RandomPosOffset": 99.82,
+   "RandomSpeedOffset": 87.65,
+   "ReversedHeading": 0.03,
+   "SuddenConstSpeed": 97.4,
+   "SuddenStop": 92.81,
+   "SybilPhantom": 97.88,
+   "TimeDelay": 99.51,
+   "ZeroSpeedReport": 55.36
+  }
+ },
+ "size_curve": {
+  "1": {
+   "runs_per_scenario": 1,
+   "f1_mean": 87.92,
+   "f1_std": 0.58,
+   "repeats": 5
+  },
+  "5": {
+   "runs_per_scenario": 5,
+   "f1_mean": 88.32,
+   "f1_std": 0.54,
+   "repeats": 4
+  },
+  "10": {
+   "runs_per_scenario": 10,
+   "f1_mean": 88.36,
+   "f1_std": 0.12,
+   "repeats": 2
+  },
+  "20": {
+   "runs_per_scenario": 20,
+   "f1_mean": 88.16,
+   "f1_std": null,
+   "repeats": 1
+  }
+ }
+}
