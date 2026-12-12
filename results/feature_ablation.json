@@ -1,0 +1,219 @@
+{
+  "model": "RandomForest(n_estimators=200, max_depth=16, min_samples_leaf=2)",
+  "seeds": [
+    42,
+    7,
+    1234,
+    2024,
+    31337
+  ],
+  "sim_runs": 20,
+  "groups": {
+    "all 10 features": {
+      "features": [
+        "speed",
+        "acceleration",
+        "beacon_interval",
+        "packet_drop_ratio",
+        "reception_delay_ms",
+        "signal_strength",
+        "claimed_distance",
+        "displacement_residual",
+        "heading_motion_diff",
+        "has_previous"
+      ],
+      "f1": {
+        "mean": 96.71,
+        "std": 0.54
+      },
+      "roc_auc": {
+        "mean": 99.38,
+        "std": 0.19
+      },
+      "false_alarm_rate": {
+        "mean": 0.28,
+        "std": 0.1
+      },
+      "sim_f1": {
+        "mean": 32.82,
+        "std": 0.09
+      },
+      "sim_roc_auc": {
+        "mean": 65.01,
+        "std": 2.74
+      },
+      "sim_false_alarm_rate": {
+        "mean": 4.79,
+        "std": 0.32
+      }
+    },
+    "without claimed_distance": {
+      "features": [
+        "speed",
+        "acceleration",
+        "beacon_interval",
+        "packet_drop_ratio",
+        "reception_delay_ms",
+        "signal_strength",
+        "displacement_residual",
+        "heading_motion_diff",
+        "has_previous"
+      ],
+      "f1": {
+        "mean": 87.18,
+        "std": 0.42
+      },
+      "roc_auc": {
+        "mean": 92.66,
+        "std": 0.42
+      },
+      "false_alarm_rate": {
+        "mean": 0.08,
+        "std": 0.04
+      },
+      "sim_f1": {
+        "mean": 33.27,
+        "std": 0.09
+      },
+      "sim_roc_auc": {
+        "mean": 69.15,
+        "std": 2.79
+      },
+      "sim_false_alarm_rate": {
+        "mean": 7.38,
+        "std": 0.62
+      }
+    },
+    "without geometry (3)": {
+      "features": [
+        "speed",
+        "acceleration",
+        "beacon_interval",
+        "packet_drop_ratio",
+        "reception_delay_ms",
+        "signal_strength",
+        "has_previous"
+      ],
+      "f1": {
+        "mean": 1.2,
+        "std": 1.38
+      },
+      "roc_auc": {
+        "mean": 48.31,
+        "std": 3.98
+      },
+      "false_alarm_rate": {
+        "mean": 0.67,
+        "std": 0.7
+      },
+      "sim_f1": {
+        "mean": 0.09,
+        "std": 0.12
+      },
+      "sim_roc_auc": {
+        "mean": 46.3,
+        "std": 10.86
+      },
+      "sim_false_alarm_rate": {
+        "mean": 0.03,
+        "std": 0.03
+      }
+    },
+    "geometry only (3)": {
+      "features": [
+        "claimed_distance",
+        "displacement_residual",
+        "heading_motion_diff"
+      ],
+      "f1": {
+        "mean": 90.48,
+        "std": 1.19
+      },
+      "roc_auc": {
+        "mean": 98.88,
+        "std": 0.2
+      },
+      "false_alarm_rate": {
+        "mean": 1.71,
+        "std": 0.43
+      },
+      "sim_f1": {
+        "mean": 35.66,
+        "std": 0.86
+      },
+      "sim_roc_auc": {
+        "mean": 59.68,
+        "std": 0.35
+      },
+      "sim_false_alarm_rate": {
+        "mean": 15.93,
+        "std": 0.51
+      }
+    },
+    "kinematic only (5)": {
+      "features": [
+        "speed",
+        "acceleration",
+        "displacement_residual",
+        "heading_motion_diff",
+        "has_previous"
+      ],
+      "f1": {
+        "mean": 87.0,
+        "std": 0.39
+      },
+      "roc_auc": {
+        "mean": 92.78,
+        "std": 0.25
+      },
+      "false_alarm_rate": {
+        "mean": 0.21,
+        "std": 0.04
+      },
+      "sim_f1": {
+        "mean": 34.47,
+        "std": 0.43
+      },
+      "sim_roc_auc": {
+        "mean": 60.1,
+        "std": 1.4
+      },
+      "sim_false_alarm_rate": {
+        "mean": 4.86,
+        "std": 1.07
+      }
+    },
+    "radio and timing only (4)": {
+      "features": [
+        "beacon_interval",
+        "packet_drop_ratio",
+        "reception_delay_ms",
+        "signal_strength"
+      ],
+      "f1": {
+        "mean": 0.4,
+        "std": 0.16
+      },
+      "roc_auc": {
+        "mean": 47.86,
+        "std": 1.5
+      },
+      "false_alarm_rate": {
+        "mean": 0.31,
+        "std": 0.09
+      },
+      "sim_f1": {
+        "mean": 1.03,
+        "std": 2.1
+      },
+      "sim_roc_auc": {
+        "mean": 47.5,
+        "std": 6.06
+      },
+      "sim_false_alarm_rate": {
+        "mean": 0.13,
+        "std": 0.17
+      }
+    }
+  }
+}
