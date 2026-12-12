@@ -1,7 +1,7 @@
 {
   "file": "data/edgetrust_dataset.csv.gz",
   "sha256": "fec3c82e5418cf11d2134c95a0c7b1e0569f088b1958d77069119f6a19e22424",
-  "built_from_commit": "0de81de2a53997f46dd85378b3fb74c7f48e5cde",
+  "built_from_commit": "346e2a5b1accb991150b752c068c325ad6287df8",
   "source": "VeReMi v1.0 (van der Heijden et al., SecureComm 2018), repetition 0 of all 45 configurations",
   "rows_before_deduplication": 353196,
   "rows": 244562,
