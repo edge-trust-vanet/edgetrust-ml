@@ -51,6 +51,7 @@ python scripts/leakage_audit.py             # -> results/leakage_audit_report.js
 python scripts/train_unified_pipeline.py    # -> results/unified_model_metrics.json, results/raw/offline_benchmark/, models/
 # 5. EMA trust sweep on validation, scoring on test
 python scripts/trust_evaluation.py          # -> results/trust_evaluation.json, results/raw/trust_evaluation/
+python scripts/feature_ablation.py          # -> results/feature_ablation.json (needs edgetrust-core sim logs for the transfer columns)
 # 6. Export LR / DT / AdaBoost / RF to C++, check against scikit-learn, time it
 python scripts/export_cpp_models.py         # -> cpp/edgetrust_models.h, results/cpp_inference_benchmark.json
 ```
@@ -67,6 +68,7 @@ scripts/
   splits.py                 trajectory-grouped train/val/test split
   leakage_audit.py          automated leakage checks
   train_unified_pipeline.py 14-model, 5-seed benchmark
+  feature_ablation.py       Random Forest retrained on feature subsets
   trust_evaluation.py       EMA trust sweep and evaluation
   export_cpp_models.py      C++ export and benchmark
 data/       corrected dataset and manifest
