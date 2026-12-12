@@ -1,0 +1,34 @@
+{
+ "messages": 191859,
+ "identifier_or_label_in_features": [],
+ "single_feature_auc": {
+  "speed": 50.23,
+  "acceleration": 50.84,
+  "beacon_interval": 63.55,
+  "packet_drop_ratio": 52.21,
+  "reception_delay_ms": 55.87,
+  "signal_strength": 53.93,
+  "claimed_distance": 51.05,
+  "displacement_residual": 58.88,
+  "heading_motion_diff": 53.27,
+  "has_previous": 51.7
+ },
+ "shuffled_label_loso": {
+  "Eval_Dense": {
+   "f1": 0.26,
+   "roc_auc": 59.88
+  },
+  "Eval_Medium": {
+   "f1": 0.36,
+   "roc_auc": 53.72
+  },
+  "Eval_RushHour": {
+   "f1": 0.79,
+   "roc_auc": 49.62
+  },
+  "Eval_Sparse": {
+   "f1": 0.05,
+   "roc_auc": 46.79
+  }
+ }
+}

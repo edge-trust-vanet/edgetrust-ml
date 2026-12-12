@@ -1,0 +1,230 @@
+{
+ "features": [
+  "speed",
+  "acceleration",
+  "beacon_interval",
+  "packet_drop_ratio",
+  "reception_delay_ms",
+  "claimed_distance",
+  "displacement_residual",
+  "heading_motion_diff",
+  "has_previous"
+ ],
+ "messages": 157531,
+ "malicious": 65052,
+ "senders": 610,
+ "single_feature_auc": {
+  "speed": 54.81,
+  "acceleration": 51.67,
+  "beacon_interval": 70.99,
+  "packet_drop_ratio": 52.26,
+  "reception_delay_ms": 50.0,
+  "claimed_distance": 69.48,
+  "displacement_residual": 70.86,
+  "heading_motion_diff": 58.58,
+  "has_previous": 57.07
+ },
+ "within_extension": {
+  "Random_Forest": {
+   "precision": {
+    "mean": 93.96,
+    "std": 2.3
+   },
+   "recall": {
+    "mean": 86.63,
+    "std": 4.35
+   },
+   "f1": {
+    "mean": 90.08,
+    "std": 2.22
+   },
+   "roc_auc": {
+    "mean": 94.66,
+    "std": 1.88
+   },
+   "false_alarm_rate": {
+    "mean": 3.4,
+    "std": 0.88
+   }
+  },
+  "Decision_Tree": {
+   "precision": {
+    "mean": 92.86,
+    "std": 2.4
+   },
+   "recall": {
+    "mean": 85.89,
+    "std": 4.75
+   },
+   "f1": {
+    "mean": 89.17,
+    "std": 2.62
+   },
+   "roc_auc": {
+    "mean": 92.89,
+    "std": 2.6
+   },
+   "false_alarm_rate": {
+    "mean": 4.06,
+    "std": 0.83
+   }
+  },
+  "LightGBM": {
+   "precision": {
+    "mean": 93.55,
+    "std": 2.27
+   },
+   "recall": {
+    "mean": 86.51,
+    "std": 4.31
+   },
+   "f1": {
+    "mean": 89.83,
+    "std": 2.27
+   },
+   "roc_auc": {
+    "mean": 94.29,
+    "std": 2.01
+   },
+   "false_alarm_rate": {
+    "mean": 3.66,
+    "std": 0.72
+   }
+  }
+ },
+ "extension_to_veins": {
+  "Random_Forest": {
+   "precision": {
+    "mean": 43.49,
+    "std": 1.19
+   },
+   "recall": {
+    "mean": 84.49,
+    "std": 1.34
+   },
+   "f1": {
+    "mean": 57.4,
+    "std": 0.75
+   },
+   "roc_auc": {
+    "mean": 63.44,
+    "std": 1.01
+   },
+   "false_alarm_rate": {
+    "mean": 53.76,
+    "std": 3.52
+   }
+  },
+  "Decision_Tree": {
+   "precision": {
+    "mean": 43.56,
+    "std": 1.59
+   },
+   "recall": {
+    "mean": 81.96,
+    "std": 1.21
+   },
+   "f1": {
+    "mean": 56.87,
+    "std": 1.19
+   },
+   "roc_auc": {
+    "mean": 64.66,
+    "std": 2.58
+   },
+   "false_alarm_rate": {
+    "mean": 52.03,
+    "std": 4.1
+   }
+  },
+  "LightGBM": {
+   "precision": {
+    "mean": 43.2,
+    "std": 0.57
+   },
+   "recall": {
+    "mean": 83.5,
+    "std": 0.93
+   },
+   "f1": {
+    "mean": 56.94,
+    "std": 0.43
+   },
+   "roc_auc": {
+    "mean": 72.59,
+    "std": 1.0
+   },
+   "false_alarm_rate": {
+    "mean": 53.68,
+    "std": 1.64
+   }
+  }
+ },
+ "shuffled_label_control": {
+  "precision": {
+   "mean": 89.35,
+   "std": 11.66
+  },
+  "recall": {
+   "mean": 1.07,
+   "std": 0.59
+  },
+  "f1": {
+   "mean": 2.12,
+   "std": 1.14
+  },
+  "roc_auc": {
+   "mean": 54.93,
+   "std": 5.56
+  },
+  "false_alarm_rate": {
+   "mean": 0.1,
+   "std": 0.12
+  }
+ },
+ "random_forest_flagged_pct_by_attack": {
+  "ConstPos": 99.57,
+  "ConstPosOffset": 7.33,
+  "ConstSpeed": 100.0,
+  "ConstSpeedOffset": 97.07,
+  "DataReplay": 76.07,
+  "DataReplaySybil": 60.95,
+  "DelayedMessages": 99.09,
+  "Disruptive": 97.72,
+  "DoS": 99.04,
+  "DoSDisruptive": 99.83,
+  "DoSDisruptiveSybil": 75.08,
+  "DoSRandom": 100.0,
+  "DoSRandomSybil": 99.33,
+  "EventualStop": 80.16,
+  "Genuine": 3.44,
+  "GridSybil": 72.31,
+  "RandomPos": 99.53,
+  "RandomPosOffset": 95.5,
+  "RandomSpeed": 99.85,
+  "RandomSpeedOffset": 95.61
+ },
+ "veins_to_extension": {
+  "Random_Forest": {
+   "precision": 49.24,
+   "recall": 96.98,
+   "f1": 65.32,
+   "roc_auc": 81.43,
+   "false_alarm_rate": 70.31
+  },
+  "Decision_Tree": {
+   "precision": 49.21,
+   "recall": 97.26,
+   "f1": 65.35,
+   "roc_auc": 58.75,
+   "false_alarm_rate": 70.62
+  },
+  "LightGBM": {
+   "precision": 47.69,
+   "recall": 97.72,
+   "f1": 64.1,
+   "roc_auc": 82.21,
+   "false_alarm_rate": 75.4
+  }
+ }
+}
