@@ -1,0 +1,32 @@
+{
+  "messages": 20000,
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0 -O2",
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "note": "Single-threaded, includes feature scaling; static inline functions, models compiled into the binary. compiled_code_kb counts the generated functions in the object file (static data excluded for LR: 11 doubles).",
+  "models": {
+    "Logistic Regression": {
+      "ns_per_message_median_of_3": 17.0,
+      "max_abs_probability_difference_vs_sklearn": 1.1657341758564144e-15,
+      "decision_agreement_pct": 100.0,
+      "compiled_code_kb": 0.1
+    },
+    "Decision Tree": {
+      "ns_per_message_median_of_3": 24.1,
+      "max_abs_probability_difference_vs_sklearn": 0.0,
+      "decision_agreement_pct": 100.0,
+      "compiled_code_kb": 10.3
+    },
+    "AdaBoost": {
+      "ns_per_message_median_of_3": 62.1,
+      "max_abs_probability_difference_vs_sklearn": 1.1102230246251565e-16,
+      "decision_agreement_pct": 100.0,
+      "compiled_code_kb": 2.9
+    },
+    "Random Forest": {
+      "ns_per_message_median_of_3": 15534.2,
+      "max_abs_probability_difference_vs_sklearn": 2.220446049250313e-16,
+      "decision_agreement_pct": 100.0,
+      "compiled_code_kb": 4469.3
+    }
+  }
+}

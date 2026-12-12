@@ -1,94 +1,90 @@
 {
-  "dataset_shape": [
-    23970,
-    26
+  "dataset": "data/edgetrust_dataset.csv.gz",
+  "rows": 244562,
+  "features": [
+    "speed",
+    "acceleration",
+    "beacon_interval",
+    "packet_drop_ratio",
+    "reception_delay_ms",
+    "signal_strength",
+    "claimed_distance",
+    "displacement_residual",
+    "heading_motion_diff",
+    "has_previous"
   ],
-  "correlations_pearson": {
-    "position_x": 0.1539,
-    "position_y": 0.0532,
-    "speed": -0.1179,
-    "direction": -0.0059,
-    "acceleration": -0.0168,
-    "packet_sent": 0.1214,
-    "packet_received": 0.1418,
-    "packet_drop_ratio": -0.102,
-    "latency": 0.2482,
-    "retransmission_count": 0.0479,
-    "signal_strength": -0.0902,
-    "trust_score": -0.391,
-    "neighbor_trust_score_avg": -0.2385,
-    "historical_trust_score": -0.4236,
-    "false_packet_injection": 0.0068,
-    "blackhole_attack_attempts": 0.0269,
-    "sybil_attack_attempts": -0.019,
-    "denial_of_service": -0.0247
+  "check_1_forbidden_features_used": [],
+  "check_2_extractor_reads_label": [],
+  "check_3_single_feature_auc": {
+    "speed": 0.5118,
+    "acceleration": 0.5025,
+    "beacon_interval": 0.5003,
+    "packet_drop_ratio": 0.5044,
+    "reception_delay_ms": 0.501,
+    "signal_strength": 0.5116,
+    "claimed_distance": 0.9451,
+    "displacement_residual": 0.8534,
+    "heading_motion_diff": 0.6806,
+    "has_previous": 0.5006
   },
-  "correlations_spearman": {
-    "position_x": 0.1471,
-    "position_y": 0.0688,
-    "speed": -0.1072,
-    "direction": -0.0082,
-    "acceleration": -0.0116,
-    "packet_sent": 0.1404,
-    "packet_received": 0.125,
-    "packet_drop_ratio": -0.0776,
-    "latency": 0.1495,
-    "retransmission_count": 0.0463,
-    "signal_strength": -0.1018,
-    "trust_score": -0.4461,
-    "neighbor_trust_score_avg": -0.2013,
-    "historical_trust_score": -0.4953,
-    "false_packet_injection": 0.402,
-    "blackhole_attack_attempts": 0.0744,
-    "sybil_attack_attempts": -0.0255,
-    "denial_of_service": -0.0366
+  "check_3_features_over_limit": [],
+  "check_4_duplicate_messages": 0,
+  "check_4_split": {
+    "rows": [
+      175117,
+      32659,
+      36786
+    ],
+    "trajectories": [
+      454,
+      98,
+      98
+    ],
+    "shared_trajectories": 0,
+    "shared_row_hashes": 0
   },
-  "mutual_information": {
-    "position_x": 0.3172,
-    "position_y": 0.2881,
-    "speed": 0.1126,
-    "direction": 0.0568,
-    "acceleration": 0.0184,
-    "packet_sent": 0.0239,
-    "packet_received": 0.0202,
-    "packet_drop_ratio": 0.0264,
-    "latency": 0.0444,
-    "retransmission_count": 0.0059,
-    "signal_strength": 0.0163,
-    "trust_score": 0.1868,
-    "neighbor_trust_score_avg": 0.2498,
-    "historical_trust_score": 0.2644,
-    "false_packet_injection": 0.2741,
-    "blackhole_attack_attempts": 0.0111,
-    "sybil_attack_attempts": 0.0,
-    "denial_of_service": 0.0
+  "check_5_shuffled_label_control": {
+    "accuracy": 56.36,
+    "f1_malicious": 19.04,
+    "roc_auc": 41.1
   },
-  "model_a_leakage_free": {
-    "accuracy": 97.90996784565917,
-    "f1_score": 97.89409255726345,
-    "precision": 97.91342474848302,
-    "recall": 97.90996784565917,
-    "roc_auc": 99.05642342490125
+  "check_6_split_comparison": {
+    "random_row_split": {
+      "accuracy": 98.98,
+      "f1_malicious": 97.55,
+      "roc_auc": 99.66
+    },
+    "group_trajectory_split": {
+      "accuracy": 98.6,
+      "f1_malicious": 96.56,
+      "roc_auc": 99.44
+    }
   },
-  "model_b_leaked_eval": {
-    "accuracy": 100.0,
-    "f1_score": 100.0,
-    "precision": 100.0,
-    "recall": 100.0,
-    "roc_auc": 100.0
+  "check_7_legacy_vanet_malicious_nodes": {
+    "rows": 5000,
+    "single_feature_auc": {
+      "position_x": 0.5215,
+      "position_y": 0.5028,
+      "speed": 0.5103,
+      "direction": 0.5066,
+      "acceleration": 0.5012,
+      "packet_sent": 0.5023,
+      "packet_received": 0.5095,
+      "packet_drop_ratio": 0.502,
+      "latency": 0.5018,
+      "message_retransmission_count": 0.5188,
+      "signal_strength": 0.5085,
+      "trust_score": 0.9694,
+      "neighbor_trust_score_avg": 0.9639,
+      "historical_trust_score": 0.9568,
+      "false_packet_injection": 0.5632,
+      "blackhole_attack_attempts": 0.5418,
+      "sybil_attack_attempts": 0.5334,
+      "denial_of_service": 0.5281
+    },
+    "rows_with_drop_ratio_above_1": 930,
+    "malicious_trust_score_max": 0.2999,
+    "note": "Trust columns separate the classes (AUC ~0.96, malicious trust_score never above 0.30) while all other columns are at chance (AUC ~0.5), i.e. the trust columns encode the label. The first position_x value equals numpy seed-42 rand()*1000, so the file was generated with numpy. Removed."
   },
-  "model_b_real_deploy": {
-    "accuracy": 87.54019292604501,
-    "f1_score": 86.05280997908467,
-    "precision": 89.3342199548077,
-    "recall": 87.54019292604501,
-    "roc_auc": 96.89677472270944
-  },
-  "splitting_audit": {
-    "random_row_split_f1": 99.29,
-    "random_row_split_acc": 99.29,
-    "group_vehicle_split_f1": 97.89,
-    "group_vehicle_split_acc": 97.91,
-    "generalization_gap": 1.39
-  }
+  "passed": true
 }

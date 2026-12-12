@@ -1,0 +1,390 @@
+{
+  "seed": 42,
+  "split": {
+    "train_rows": 175117,
+    "val_rows": 32659,
+    "test_rows": 36786,
+    "train_trajectories": 454,
+    "val_trajectories": 98,
+    "test_trajectories": 98,
+    "test_malicious_rows": 7611
+  },
+  "models": {
+    "Random Forest": {
+      "accuracy": 98.72,
+      "precision": 99.31,
+      "recall": 94.48,
+      "f1": 96.84,
+      "f1_weighted": 98.71,
+      "roc_auc": 99.45,
+      "pr_auc": 98.96,
+      "false_alarm_rate": 0.17,
+      "missed_attack_rate": 5.52,
+      "confusion_matrix": [
+        [
+          29125,
+          50
+        ],
+        [
+          420,
+          7191
+        ]
+      ],
+      "train_time_s": 6.51,
+      "train_rows": 175117,
+      "python_latency_us": 24548.43,
+      "pickle_size_kb": 24903.6
+    },
+    "_feature_importance": {
+      "gini": {
+        "speed": 1.319,
+        "acceleration": 0.338,
+        "beacon_interval": 0.628,
+        "packet_drop_ratio": 1.33,
+        "reception_delay_ms": 0.451,
+        "signal_strength": 6.349,
+        "claimed_distance": 32.745,
+        "displacement_residual": 45.92,
+        "heading_motion_diff": 10.813,
+        "has_previous": 0.109
+      },
+      "permutation_f1_drop": {
+        "speed": 3.529,
+        "acceleration": 0.219,
+        "beacon_interval": 0.401,
+        "packet_drop_ratio": 0.588,
+        "reception_delay_ms": 0.197,
+        "signal_strength": 11.414,
+        "claimed_distance": 38.949,
+        "displacement_residual": 24.829,
+        "heading_motion_diff": 1.011,
+        "has_previous": 0.005
+      }
+    },
+    "Extra Trees": {
+      "accuracy": 94.87,
+      "precision": 99.7,
+      "recall": 75.44,
+      "f1": 85.89,
+      "f1_weighted": 94.6,
+      "roc_auc": 99.22,
+      "pr_auc": 98.23,
+      "false_alarm_rate": 0.06,
+      "missed_attack_rate": 24.56,
+      "confusion_matrix": [
+        [
+          29158,
+          17
+        ],
+        [
+          1869,
+          5742
+        ]
+      ],
+      "train_time_s": 0.92,
+      "train_rows": 175117,
+      "python_latency_us": 30503.86,
+      "pickle_size_kb": 13318.4
+    },
+    "Decision Tree": {
+      "accuracy": 98.29,
+      "precision": 97.29,
+      "recall": 94.35,
+      "f1": 95.8,
+      "f1_weighted": 98.28,
+      "roc_auc": 98.4,
+      "pr_auc": 97.27,
+      "false_alarm_rate": 0.69,
+      "missed_attack_rate": 5.65,
+      "confusion_matrix": [
+        [
+          28975,
+          200
+        ],
+        [
+          430,
+          7181
+        ]
+      ],
+      "train_time_s": 0.89,
+      "train_rows": 175117,
+      "python_latency_us": 40.56,
+      "pickle_size_kb": 51.8
+    },
+    "AdaBoost": {
+      "accuracy": 97.21,
+      "precision": 96.56,
+      "recall": 89.69,
+      "f1": 93.0,
+      "f1_weighted": 97.17,
+      "roc_auc": 99.14,
+      "pr_auc": 98.03,
+      "false_alarm_rate": 0.83,
+      "missed_attack_rate": 10.31,
+      "confusion_matrix": [
+        [
+          28932,
+          243
+        ],
+        [
+          785,
+          6826
+        ]
+      ],
+      "train_time_s": 10.36,
+      "train_rows": 175117,
+      "python_latency_us": 4921.97,
+      "pickle_size_kb": 63.9
+    },
+    "Hist Gradient Boosting": {
+      "accuracy": 98.45,
+      "precision": 98.25,
+      "recall": 94.18,
+      "f1": 96.17,
+      "f1_weighted": 98.44,
+      "roc_auc": 99.43,
+      "pr_auc": 98.83,
+      "false_alarm_rate": 0.44,
+      "missed_attack_rate": 5.82,
+      "confusion_matrix": [
+        [
+          29047,
+          128
+        ],
+        [
+          443,
+          7168
+        ]
+      ],
+      "train_time_s": 0.55,
+      "train_rows": 175117,
+      "python_latency_us": 1133.59,
+      "pickle_size_kb": 351.7
+    },
+    "XGBoost": {
+      "accuracy": 98.78,
+      "precision": 99.37,
+      "recall": 94.73,
+      "f1": 96.99,
+      "f1_weighted": 98.77,
+      "roc_auc": 99.45,
+      "pr_auc": 98.98,
+      "false_alarm_rate": 0.16,
+      "missed_attack_rate": 5.27,
+      "confusion_matrix": [
+        [
+          29129,
+          46
+        ],
+        [
+          401,
+          7210
+        ]
+      ],
+      "train_time_s": 0.51,
+      "train_rows": 175117,
+      "python_latency_us": 167.87,
+      "pickle_size_kb": 584.8
+    },
+    "LightGBM": {
+      "accuracy": 98.72,
+      "precision": 98.9,
+      "recall": 94.85,
+      "f1": 96.83,
+      "f1_weighted": 98.71,
+      "roc_auc": 99.42,
+      "pr_auc": 98.86,
+      "false_alarm_rate": 0.27,
+      "missed_attack_rate": 5.15,
+      "confusion_matrix": [
+        [
+          29095,
+          80
+        ],
+        [
+          392,
+          7219
+        ]
+      ],
+      "train_time_s": 0.68,
+      "train_rows": 175117,
+      "python_latency_us": 337.5,
+      "pickle_size_kb": 679.9
+    },
+    "CatBoost": {
+      "accuracy": 98.74,
+      "precision": 98.81,
+      "recall": 95.06,
+      "f1": 96.9,
+      "f1_weighted": 98.73,
+      "roc_auc": 99.41,
+      "pr_auc": 98.89,
+      "false_alarm_rate": 0.3,
+      "missed_attack_rate": 4.94,
+      "confusion_matrix": [
+        [
+          29088,
+          87
+        ],
+        [
+          376,
+          7235
+        ]
+      ],
+      "train_time_s": 1.82,
+      "train_rows": 175117,
+      "python_latency_us": 110.42,
+      "pickle_size_kb": 336.1
+    },
+    "Logistic Regression": {
+      "accuracy": 95.76,
+      "precision": 96.17,
+      "recall": 82.81,
+      "f1": 88.99,
+      "f1_weighted": 95.64,
+      "roc_auc": 98.09,
+      "pr_auc": 96.09,
+      "false_alarm_rate": 0.86,
+      "missed_attack_rate": 17.19,
+      "confusion_matrix": [
+        [
+          28924,
+          251
+        ],
+        [
+          1308,
+          6303
+        ]
+      ],
+      "train_time_s": 0.33,
+      "train_rows": 175117,
+      "python_latency_us": 91.74,
+      "pickle_size_kb": 0.9
+    },
+    "Linear Discriminant Analysis": {
+      "accuracy": 87.21,
+      "precision": 99.52,
+      "recall": 38.35,
+      "f1": 55.37,
+      "f1_weighted": 84.84,
+      "roc_auc": 94.38,
+      "pr_auc": 86.13,
+      "false_alarm_rate": 0.05,
+      "missed_attack_rate": 61.65,
+      "confusion_matrix": [
+        [
+          29161,
+          14
+        ],
+        [
+          4692,
+          2919
+        ]
+      ],
+      "train_time_s": 0.07,
+      "train_rows": 175117,
+      "python_latency_us": 51.2,
+      "pickle_size_kb": 1.4
+    },
+    "Gaussian Naive Bayes": {
+      "accuracy": 94.12,
+      "precision": 94.12,
+      "recall": 76.34,
+      "f1": 84.3,
+      "f1_weighted": 93.88,
+      "roc_auc": 96.55,
+      "pr_auc": 90.86,
+      "false_alarm_rate": 1.24,
+      "missed_attack_rate": 23.66,
+      "confusion_matrix": [
+        [
+          28812,
+          363
+        ],
+        [
+          1801,
+          5810
+        ]
+      ],
+      "train_time_s": 0.02,
+      "train_rows": 175117,
+      "python_latency_us": 110.28,
+      "pickle_size_kb": 1.1
+    },
+    "K-Nearest Neighbors": {
+      "accuracy": 92.06,
+      "precision": 96.53,
+      "recall": 63.93,
+      "f1": 76.92,
+      "f1_weighted": 91.42,
+      "roc_auc": 88.74,
+      "pr_auc": 80.16,
+      "false_alarm_rate": 0.6,
+      "missed_attack_rate": 36.07,
+      "confusion_matrix": [
+        [
+          29000,
+          175
+        ],
+        [
+          2745,
+          4866
+        ]
+      ],
+      "train_time_s": 0.04,
+      "train_rows": 50000,
+      "python_latency_us": 13212.27,
+      "pickle_size_kb": 8979.0
+    },
+    "MLP Neural Network": {
+      "accuracy": 98.47,
+      "precision": 98.58,
+      "recall": 93.98,
+      "f1": 96.23,
+      "f1_weighted": 98.46,
+      "roc_auc": 99.04,
+      "pr_auc": 98.15,
+      "false_alarm_rate": 0.35,
+      "missed_attack_rate": 6.02,
+      "confusion_matrix": [
+        [
+          29072,
+          103
+        ],
+        [
+          458,
+          7153
+        ]
+      ],
+      "train_time_s": 26.82,
+      "train_rows": 175117,
+      "python_latency_us": 52.49,
+      "pickle_size_kb": 76.0
+    },
+    "SVM (RBF)": {
+      "accuracy": 95.84,
+      "precision": 96.13,
+      "recall": 83.23,
+      "f1": 89.22,
+      "f1_weighted": 95.72,
+      "roc_auc": 96.71,
+      "pr_auc": 95.15,
+      "false_alarm_rate": 0.87,
+      "missed_attack_rate": 16.77,
+      "confusion_matrix": [
+        [
+          28920,
+          255
+        ],
+        [
+          1276,
+          6335
+        ]
+      ],
+      "train_time_s": 10.45,
+      "train_rows": 20000,
+      "python_latency_us": 130.45,
+      "pickle_size_kb": 295.5
+    }
+  }
+}

@@ -1,268 +1,153 @@
-"""
-╔══════════════════════════════════════════════════════════════════╗
-║         leakage_audit.py                                         ║
-║         EdgeTrust-VANET — Rigorous Leakage Audit & Proof Script  ║
-╠══════════════════════════════════════════════════════════════════╣
-║  Proves two critical scientific principles:                      ║
-║    1. Post-Hoc Attack Counters Leakage:                          ║
-║       Proves that including retrospective attack counters        ║
-║       (false_packet_injection, blackhole, sybil, dos) destroys   ║
-║       real-time deployment detection capability.                 ║
-║    2. Spatiotemporal Row-Splitting Leakage:                      ║
-║       Proves that random row splitting leaks vehicle identity     ║
-║       and temporal dynamics, necessitating Group-based splitting ║
-║       by vehicle (node_id) for honest scientific evaluation.     ║
-╚══════════════════════════════════════════════════════════════════╝
+"""Leakage audit for the EdgeTrust-VANET dataset.
+
+Checks
+  1. No forbidden column (absolute position, trust scores, post-hoc counters,
+     attack metadata) is a classifier input.
+  2. The feature extractor never reads the label (source inspection).
+  3. No single feature is (close to) a function of the label: single-feature
+     ROC-AUC must stay below 0.99.
+  4. Train/validation/test are disjoint by vehicle trajectory and by row hash.
+  5. A model trained on shuffled labels scores at chance on the test split.
+  6. Random-row versus group-by-trajectory split, to show the optimism of
+     row-level splitting.
+  7. Legacy inputs that were removed (vanet_malicious_nodes.csv) are re-audited
+     so the reason for removal is recorded.
+
+Output: results/leakage_audit_report.json, results/leakage_audit.png
 """
 
-import os
+import hashlib
+import inspect
 import json
-import numpy as np
-import pandas as pd
+import os
+import sys
+
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-import seaborn as sns
-
+import numpy as np
+import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import train_test_split, GroupShuffleSplit
-from sklearn.preprocessing import StandardScaler
-from sklearn.feature_selection import mutual_info_classif
-from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, roc_auc_score
+from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
+from sklearn.model_selection import train_test_split
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import extract_veremi  # noqa: E402
+from features import FEATURES, FORBIDDEN, GROUP_COLUMN, LABEL  # noqa: E402
+from splits import group_split  # noqa: E402
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_PATH = os.path.join(BASE_DIR, 'data', 'unified_edgetrust_dataset.csv')
-RESULTS_DIR = os.path.join(BASE_DIR, 'results')
-os.makedirs(RESULTS_DIR, exist_ok=True)
-
-FEATURES_14 = [
-    'position_x', 'position_y', 'speed', 'direction', 'acceleration',
-    'packet_sent', 'packet_received', 'packet_drop_ratio', 'latency',
-    'retransmission_count', 'signal_strength',
-    'trust_score', 'neighbor_trust_score_avg', 'historical_trust_score'
-]
-
-POST_HOC_COUNTERS = [
-    'false_packet_injection', 'blackhole_attack_attempts',
-    'sybil_attack_attempts', 'denial_of_service'
-]
-
-TARGET = 'is_malicious'
+DATA = os.path.join(BASE_DIR, 'data', 'edgetrust_dataset.csv.gz')
+LEGACY = os.path.join(BASE_DIR, 'archive', 'legacy', 'data', 'vanet_malicious_nodes.csv')
+RESULTS = os.path.join(BASE_DIR, 'results')
+SEED = 42
+AUC_LIMIT = 0.99
 
 
-def run_leakage_audit():
-    print("=" * 65)
-    print("  EdgeTrust-VANET Leakage Audit & Verification Pipeline")
-    print("=" * 65)
-    
-    df = pd.read_csv(DATA_PATH)
-    print(f"Loaded unified dataset: {df.shape[0]} rows × {df.shape[1]} columns")
-    
-    # ─────────────────────────────────────────────────────────────
-    # PART 1: CORRELATION & MUTUAL INFORMATION AUDIT
-    # ─────────────────────────────────────────────────────────────
-    print("\n🔍 Step 1: Statistical Correlation & Mutual Information Audit...")
-    
-    audit_cols = FEATURES_14 + POST_HOC_COUNTERS
-    y = df[TARGET].values
-    X_audit = df[audit_cols].values
-    
-    # Calculate Pearson, Spearman, and Mutual Information
-    correlations_pearson = {}
-    correlations_spearman = {}
-    for col in audit_cols:
-        correlations_pearson[col] = float(df[col].corr(df[TARGET], method='pearson'))
-        correlations_spearman[col] = float(df[col].corr(df[TARGET], method='spearman'))
-        
-    mi_scores = mutual_info_classif(X_audit, y, random_state=42)
-    mi_dict = {col: float(mi_scores[i]) for i, col in enumerate(audit_cols)}
-    
-    print("\nFeature Association with Target (is_malicious):")
-    print(f"{'Feature Name':30s} | {'Pearson r':10s} | {'Spearman rho':12s} | {'Mutual Info':12s} | {'Status'}")
-    print("-" * 75)
-    for col in audit_cols:
-        p_r = correlations_pearson[col]
-        s_r = correlations_spearman[col]
-        mi  = mi_dict[col]
-        status = "⚠️ LEAKAGE COUNTER" if col in POST_HOC_COUNTERS else "✅ Observable"
-        print(f"{col:30s} | {p_r:10.4f} | {s_r:12.4f} | {mi:12.4f} | {status}")
-        
-    # ─────────────────────────────────────────────────────────────
-    # PART 2: CONTROLLED EXPERIMENT - ATTACK COUNTERS LEAKAGE
-    # ─────────────────────────────────────────────────────────────
-    print("\n" + "─" * 65)
-    print("  🧪 Step 2: Controlled Experiment — Impact of Post-Hoc Attack Counters")
-    print("─" * 65)
-    print("Comparing Model A (Honest 14 features) vs Model B (Leaked: 14 features + 4 counters)...")
-    
-    # Split by vehicle to ensure no identity contamination
-    gss = GroupShuffleSplit(n_splits=1, test_size=0.20, random_state=42)
-    train_idx, test_idx = next(gss.split(df, groups=df['node_id']))
-    
-    train_df = df.iloc[train_idx]
-    test_df  = df.iloc[test_idx].copy()
-    
-    y_tr = train_df[TARGET].values
-    y_te = test_df[TARGET].values
-    
-    # Model A: 14 Leakage-Free Observable Features
-    scaler_A = StandardScaler()
-    X_tr_A = scaler_A.fit_transform(train_df[FEATURES_14].values)
-    X_te_A = scaler_A.transform(test_df[FEATURES_14].values)
-    
-    rf_A = RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)
-    rf_A.fit(X_tr_A, y_tr)
-    y_pred_A = rf_A.predict(X_te_A)
-    y_proba_A = rf_A.predict_proba(X_te_A)[:, 1]
-    
-    # Model B: 14 Features + 4 Post-Hoc Attack Counters
-    cols_B = FEATURES_14 + POST_HOC_COUNTERS
-    scaler_B = StandardScaler()
-    X_tr_B = scaler_B.fit_transform(train_df[cols_B].values)
-    X_te_B = scaler_B.transform(test_df[cols_B].values)
-    
-    rf_B = RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)
-    rf_B.fit(X_tr_B, y_tr)
-    y_pred_B = rf_B.predict(X_te_B)
-    y_proba_B = rf_B.predict_proba(X_te_B)[:, 1]
-    
-    # Realistic Deployment Test for Model B:
-    # At real-time arrival at the RSU, attack counters are unconfirmed (counters = 0)
-    test_df_real = test_df.copy()
-    for col in POST_HOC_COUNTERS:
-        test_df_real[col] = 0
-    X_te_B_real = scaler_B.transform(test_df_real[cols_B].values)
-    y_pred_B_real = rf_B.predict(X_te_B_real)
-    y_proba_B_real = rf_B.predict_proba(X_te_B_real)[:, 1]
-    
-    res_A = {
-        'accuracy' : float(accuracy_score(y_te, y_pred_A) * 100),
-        'f1_score' : float(f1_score(y_te, y_pred_A, average='weighted') * 100),
-        'precision': float(precision_score(y_te, y_pred_A, average='weighted') * 100),
-        'recall'   : float(recall_score(y_te, y_pred_A, average='weighted') * 100),
-        'roc_auc'  : float(roc_auc_score(y_te, y_proba_A) * 100),
+def auc_sym(y, x):
+    a = roc_auc_score(y, x)
+    return float(max(a, 1.0 - a))
+
+
+def rf(seed=SEED):
+    return RandomForestClassifier(n_estimators=100, max_depth=14, n_jobs=-1,
+                                  class_weight='balanced', random_state=seed)
+
+
+def score(model, X, y):
+    p = model.predict_proba(X)[:, 1]
+    yhat = (p >= 0.5).astype(int)
+    return {'accuracy': round(accuracy_score(y, yhat) * 100, 2),
+            'f1_malicious': round(f1_score(y, yhat) * 100, 2),
+            'roc_auc': round(roc_auc_score(y, p) * 100, 2)}
+
+
+def row_hash(df):
+    cols = ['simulation_id', 'node_id', 'message_id']
+    return df[cols].astype(str).agg('|'.join, axis=1).map(lambda s: hashlib.sha256(s.encode()).hexdigest())
+
+
+def main():
+    df = pd.read_csv(DATA)
+    report = {'dataset': os.path.relpath(DATA, BASE_DIR), 'rows': int(len(df)), 'features': FEATURES}
+
+    forbidden_used = sorted(set(FEATURES) & set(FORBIDDEN))
+    report['check_1_forbidden_features_used'] = forbidden_used
+
+    src = inspect.getsource(extract_veremi.stream_features)
+    label_refs = [w for w in ('attackerType', 'is_malicious', 'gt[', 'label') if w in src]
+    report['check_2_extractor_reads_label'] = label_refs
+
+    single = {c: round(auc_sym(df[LABEL], df[c]), 4) for c in FEATURES}
+    report['check_3_single_feature_auc'] = single
+    report['check_3_features_over_limit'] = [c for c, a in single.items() if a >= AUC_LIMIT]
+
+    tr, va, te = group_split(df, seed=SEED)
+    groups = [set(x[GROUP_COLUMN]) for x in (tr, va, te)]
+    hashes = [set(row_hash(x)) for x in (tr, va, te)]
+    dup_key = [GROUP_COLUMN, 'rcv_time'] + FEATURES
+    report['check_4_duplicate_messages'] = int(df.duplicated(dup_key).sum())
+    report['check_4_split'] = {
+        'rows': [len(tr), len(va), len(te)],
+        'trajectories': [len(g) for g in groups],
+        'shared_trajectories': len(groups[0] & groups[1]) + len(groups[0] & groups[2]) + len(groups[1] & groups[2]),
+        'shared_row_hashes': len(hashes[0] & hashes[1]) + len(hashes[0] & hashes[2]) + len(hashes[1] & hashes[2]),
     }
-    
-    res_B = {
-        'accuracy' : float(accuracy_score(y_te, y_pred_B) * 100),
-        'f1_score' : float(f1_score(y_te, y_pred_B, average='weighted') * 100),
-        'precision': float(precision_score(y_te, y_pred_B, average='weighted') * 100),
-        'recall'   : float(recall_score(y_te, y_pred_B, average='weighted') * 100),
-        'roc_auc'  : float(roc_auc_score(y_te, y_proba_B) * 100),
-    }
-    
-    res_B_real = {
-        'accuracy' : float(accuracy_score(y_te, y_pred_B_real) * 100),
-        'f1_score' : float(f1_score(y_te, y_pred_B_real, average='weighted') * 100),
-        'precision': float(precision_score(y_te, y_pred_B_real, average='weighted') * 100),
-        'recall'   : float(recall_score(y_te, y_pred_B_real, average='weighted') * 100),
-        'roc_auc'  : float(roc_auc_score(y_te, y_proba_B_real) * 100),
-    }
-    
-    print("\nResults:")
-    print(f"  Model A (14 Leakage-Free Features)   : Accuracy={res_A['accuracy']:.2f}%, F1={res_A['f1_score']:.2f}%, Recall={res_A['recall']:.2f}%")
-    print(f"  Model B (Leaked Training & Testing)  : Accuracy={res_B['accuracy']:.2f}%, F1={res_B['f1_score']:.2f}%, Recall={res_B['recall']:.2f}% (Artificially inflated)")
-    print(f"  Model B (Deployed Real-Time, Ctr=0) : Accuracy={res_B_real['accuracy']:.2f}%, F1={res_B_real['f1_score']:.2f}%, Recall={res_B_real['recall']:.2f}% (COLLAPSES!)")
-    
-    # ─────────────────────────────────────────────────────────────
-    # PART 3: ROW-SPLIT VS GROUP-SPLIT AUDIT
-    # ─────────────────────────────────────────────────────────────
-    print("\n" + "─" * 65)
-    print("  🧪 Step 3: Train/Test Splitting Leakage Analysis")
-    print("─" * 65)
-    print("Comparing Random Row Splitting (Leaked) vs Group Vehicle Splitting (Honest)...")
-    
-    # 1. Random Row Split
-    X_scaled_all = StandardScaler().fit_transform(df[FEATURES_14].values)
-    X_tr_rand, X_te_rand, y_tr_rand, y_te_rand = train_test_split(
-        X_scaled_all, y, test_size=0.20, random_state=42, stratify=y
-    )
-    rf_rand = RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)
-    rf_rand.fit(X_tr_rand, y_tr_rand)
-    y_pred_rand = rf_rand.predict(X_te_rand)
-    
-    rand_f1 = float(f1_score(y_te_rand, y_pred_rand, average='weighted') * 100)
-    rand_acc = float(accuracy_score(y_te_rand, y_pred_rand) * 100)
-    
-    # 2. Group Split (from Model A above)
-    group_f1 = res_A['f1_score']
-    group_acc = res_A['accuracy']
-    
-    print(f"  Random Row Split (Leaked Temporal Trajectories) : Acc={rand_acc:.2f}%, F1={rand_f1:.2f}%")
-    print(f"  Group Vehicle Split (Zero Identity/Trajectory Overlap): Acc={group_acc:.2f}%, F1={group_f1:.2f}%")
-    print(f"  Scientific Generalization Gap                  : {abs(rand_f1 - group_f1):.2f}%")
-    
-    # ─────────────────────────────────────────────────────────────
-    # PART 4: SAVE REPORT & GENERATE CHARTS
-    # ─────────────────────────────────────────────────────────────
-    audit_report = {
-        'dataset_shape'       : [int(df.shape[0]), int(df.shape[1])],
-        'correlations_pearson': {k: round(v, 4) for k, v in correlations_pearson.items()},
-        'correlations_spearman': {k: round(v, 4) for k, v in correlations_spearman.items()},
-        'mutual_information'  : {k: round(v, 4) for k, v in mi_dict.items()},
-        'model_a_leakage_free': res_A,
-        'model_b_leaked_eval' : res_B,
-        'model_b_real_deploy' : res_B_real,
-        'splitting_audit'     : {
-            'random_row_split_f1' : round(rand_f1, 2),
-            'random_row_split_acc': round(rand_acc, 2),
-            'group_vehicle_split_f1': round(group_f1, 2),
-            'group_vehicle_split_acc': round(group_acc, 2),
-            'generalization_gap'  : round(abs(rand_f1 - group_f1), 2),
+
+    rng = np.random.default_rng(SEED)
+    shuffled = rng.permutation(tr[LABEL].values)
+    m = rf().fit(tr[FEATURES], shuffled)
+    report['check_5_shuffled_label_control'] = score(m, te[FEATURES], te[LABEL])
+
+    m_group = rf().fit(tr[FEATURES], tr[LABEL])
+    group_scores = score(m_group, te[FEATURES], te[LABEL])
+    r_tr, r_te = train_test_split(df, test_size=0.15, random_state=SEED, stratify=df[LABEL])
+    m_row = rf().fit(r_tr[FEATURES], r_tr[LABEL])
+    row_scores = score(m_row, r_te[FEATURES], r_te[LABEL])
+    report['check_6_split_comparison'] = {'random_row_split': row_scores, 'group_trajectory_split': group_scores}
+
+    if os.path.exists(LEGACY):
+        leg = pd.read_csv(LEGACY)
+        cols = [c for c in leg.columns if c not in ('node_id', 'is_malicious')]
+        report['check_7_legacy_vanet_malicious_nodes'] = {
+            'rows': int(len(leg)),
+            'single_feature_auc': {c: round(auc_sym(leg['is_malicious'], leg[c]), 4) for c in cols},
+            'rows_with_drop_ratio_above_1': int((leg['packet_drop_ratio'] > 1).sum()),
+            'malicious_trust_score_max': round(float(leg.loc[leg.is_malicious == 1, 'trust_score'].max()), 4),
+            'note': 'Trust columns separate the classes (AUC ~0.96, malicious trust_score never above 0.30) while all '
+                    'other columns are at chance (AUC ~0.5), i.e. the trust columns encode the label. The first '
+                    'position_x value equals numpy seed-42 rand()*1000, so the file was generated with numpy. Removed.',
         }
-    }
-    
-    report_path = os.path.join(RESULTS_DIR, 'leakage_audit_report.json')
-    with open(report_path, 'w') as f:
-        json.dump(audit_report, f, indent=2)
-    print(f"\n✅ Leakage Audit report saved → {report_path}")
-    
-    # Generate Visualizations
-    fig, axes = plt.subplots(1, 2, figsize=(16, 6))
-    fig.patch.set_facecolor('#0d1321')
-    
-    # Chart 1: Mutual Information of all features and counters
-    sorted_mi = sorted(mi_dict.items(), key=lambda x: x[1], reverse=True)
-    f_names = [x[0] for x in sorted_mi]
-    f_vals  = [x[1] for x in sorted_mi]
-    colors_mi = ['#ef4444' if col in POST_HOC_COUNTERS else '#3b82f6' for col in f_names]
-    
-    axes[0].set_facecolor('#0d1321')
-    axes[0].barh(f_names[::-1], f_vals[::-1], color=colors_mi[::-1])
-    axes[0].set_title('Mutual Information with Target Label\n(Red = Excluded Attack Counters, Blue = 14 RSU Features)',
-                      color='white', fontsize=11, fontweight='bold')
-    axes[0].tick_params(colors='#94a3b8')
-    axes[0].spines[:].set_color('#1e293b')
-    axes[0].set_xlabel('Mutual Information (bits)', color='#94a3b8')
-    
-    # Chart 2: Model Performance Comparison under Deployment Collapse
-    axes[1].set_facecolor('#0d1321')
-    model_labels = ['Model A\n(14 Features\nRealistic)', 'Model B\n(Leaked with\nCounters)', 'Model B Deployed\n(Counters=0\nCollapsed!)']
-    f1_vals = [res_A['f1_score'], res_B['f1_score'], res_B_real['f1_score']]
-    rec_vals = [res_A['recall'], res_B['recall'], res_B_real['recall']]
-    
-    x = np.arange(len(model_labels))
-    w = 0.35
-    b1 = axes[1].bar(x - w/2, f1_vals, width=w, label='F1 Score (%)', color='#3b82f6')
-    b2 = axes[1].bar(x + w/2, rec_vals, width=w, label='Recall (%)', color='#10b981')
-    axes[1].set_title('Post-Hoc Attack Counters Leakage Experiment\n(Cheating on Counters Collapses in Real Deployment)',
-                      color='white', fontsize=11, fontweight='bold')
-    axes[1].set_xticks(x)
-    axes[1].set_xticklabels(model_labels, color='#94a3b8', fontsize=9)
-    axes[1].tick_params(colors='#94a3b8')
-    axes[1].set_ylim(40, 105)
-    axes[1].legend(facecolor='#1e293b', edgecolor='none', labelcolor='white')
-    axes[1].spines[:].set_color('#1e293b')
-    axes[1].bar_label(b1, fmt='%.1f', padding=2, color='#cbd5e1', fontsize=8)
-    axes[1].bar_label(b2, fmt='%.1f', padding=2, color='#cbd5e1', fontsize=8)
-    
-    plt.tight_layout()
-    chart_path = os.path.join(RESULTS_DIR, 'leakage_audit.png')
-    plt.savefig(chart_path, dpi=150, facecolor='#0d1321')
-    plt.close()
-    print(f"✅ Leakage Audit chart saved → {chart_path}")
-    print("=" * 65)
+
+    ok = (not forbidden_used and not label_refs and not report['check_3_features_over_limit']
+          and report['check_4_duplicate_messages'] == 0
+          and report['check_4_split']['shared_trajectories'] == 0
+          and report['check_4_split']['shared_row_hashes'] == 0
+          and report['check_5_shuffled_label_control']['roc_auc'] < 60)
+    report['passed'] = bool(ok)
+    os.makedirs(RESULTS, exist_ok=True)
+    json.dump(report, open(os.path.join(RESULTS, 'leakage_audit_report.json'), 'w'), indent=2)
+
+    fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+    names = list(single)
+    ax[0].barh(names, [single[n] for n in names], color='#334155')
+    ax[0].axvline(AUC_LIMIT, color='#b91c1c', ls='--', label='limit 0.99')
+    ax[0].set_xlim(0.45, 1.0)
+    ax[0].set_xlabel('single-feature ROC-AUC')
+    ax[0].legend(loc='lower right')
+    labels = ['random row split', 'group split\n(by trajectory)', 'shuffled labels']
+    vals = [row_scores['f1_malicious'], group_scores['f1_malicious'], report['check_5_shuffled_label_control']['f1_malicious']]
+    ax[1].bar(labels, vals, color=['#94a3b8', '#1d4ed8', '#cbd5e1'])
+    ax[1].set_ylabel('test F1, malicious class (%)')
+    for i, v in enumerate(vals):
+        ax[1].text(i, v + 1, f'{v:.1f}', ha='center')
+    ax[1].set_ylim(0, 105)
+    fig.tight_layout()
+    fig.savefig(os.path.join(RESULTS, 'leakage_audit.png'), dpi=200)
+    print(json.dumps(report, indent=2))
+    if not ok:
+        sys.exit(1)
 
 
 if __name__ == '__main__':
-    run_leakage_audit()
+    main()

@@ -1,0 +1,958 @@
+{
+  "seeds": [
+    7,
+    42,
+    1234,
+    2024,
+    31337
+  ],
+  "T0": 0.5,
+  "default_alpha_threshold": [
+    0.7,
+    0.4
+  ],
+  "selection": "alpha and T_block chosen per seed by maximum F1 on validation trajectories",
+  "models": {
+    "AdaBoost": {
+      "classifier_only": {
+        "accuracy": {
+          "mean": 97.35,
+          "std": 0.19
+        },
+        "precision": {
+          "mean": 96.67,
+          "std": 0.94
+        },
+        "recall": {
+          "mean": 90.03,
+          "std": 1.99
+        },
+        "f1": {
+          "mean": 93.22,
+          "std": 1.17
+        },
+        "false_alarm_rate": {
+          "mean": 0.8,
+          "std": 0.25
+        },
+        "missed_attack_rate": {
+          "mean": 9.97,
+          "std": 1.99
+        },
+        "false_isolation_rate": {
+          "mean": 15.85,
+          "std": 2.22
+        },
+        "attacker_streams_detected": {
+          "mean": 98.92,
+          "std": 0.67
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 1.89,
+          "std": 0.25
+        }
+      },
+      "trust_default": {
+        "accuracy": {
+          "mean": 94.51,
+          "std": 0.54
+        },
+        "precision": {
+          "mean": 100.0,
+          "std": 0.0
+        },
+        "recall": {
+          "mean": 73.09,
+          "std": 3.22
+        },
+        "f1": {
+          "mean": 84.42,
+          "std": 2.15
+        },
+        "false_alarm_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "missed_attack_rate": {
+          "mean": 26.91,
+          "std": 3.22
+        },
+        "false_isolation_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "attacker_streams_detected": {
+          "mean": 79.91,
+          "std": 4.71
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 5.6,
+          "std": 0.6
+        }
+      },
+      "trust_val_selected": {
+        "accuracy": {
+          "mean": 97.42,
+          "std": 0.25
+        },
+        "precision": {
+          "mean": 97.12,
+          "std": 0.94
+        },
+        "recall": {
+          "mean": 89.93,
+          "std": 2.17
+        },
+        "f1": {
+          "mean": 93.38,
+          "std": 1.33
+        },
+        "false_alarm_rate": {
+          "mean": 0.69,
+          "std": 0.23
+        },
+        "missed_attack_rate": {
+          "mean": 10.07,
+          "std": 2.17
+        },
+        "false_isolation_rate": {
+          "mean": 12.34,
+          "std": 1.85
+        },
+        "attacker_streams_detected": {
+          "mean": 98.62,
+          "std": 1.03
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 2.25,
+          "std": 0.43
+        },
+        "selected": [
+          [
+            0.8,
+            0.5
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.2,
+            0.5
+          ],
+          [
+            0.1,
+            0.5
+          ]
+        ]
+      }
+    },
+    "Logistic_Regression": {
+      "classifier_only": {
+        "accuracy": {
+          "mean": 95.88,
+          "std": 0.16
+        },
+        "precision": {
+          "mean": 95.9,
+          "std": 1.04
+        },
+        "recall": {
+          "mean": 83.35,
+          "std": 3.45
+        },
+        "f1": {
+          "mean": 89.14,
+          "std": 1.67
+        },
+        "false_alarm_rate": {
+          "mean": 0.96,
+          "std": 0.4
+        },
+        "missed_attack_rate": {
+          "mean": 16.65,
+          "std": 3.45
+        },
+        "false_isolation_rate": {
+          "mean": 11.29,
+          "std": 2.44
+        },
+        "attacker_streams_detected": {
+          "mean": 92.81,
+          "std": 1.73
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 5.04,
+          "std": 0.4
+        }
+      },
+      "trust_default": {
+        "accuracy": {
+          "mean": 95.63,
+          "std": 0.3
+        },
+        "precision": {
+          "mean": 97.92,
+          "std": 0.34
+        },
+        "recall": {
+          "mean": 80.12,
+          "std": 4.23
+        },
+        "f1": {
+          "mean": 88.08,
+          "std": 2.5
+        },
+        "false_alarm_rate": {
+          "mean": 0.45,
+          "std": 0.15
+        },
+        "missed_attack_rate": {
+          "mean": 19.88,
+          "std": 4.23
+        },
+        "false_isolation_rate": {
+          "mean": 5.04,
+          "std": 1.2
+        },
+        "attacker_streams_detected": {
+          "mean": 87.8,
+          "std": 3.97
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 5.67,
+          "std": 1.03
+        }
+      },
+      "trust_val_selected": {
+        "accuracy": {
+          "mean": 95.98,
+          "std": 0.22
+        },
+        "precision": {
+          "mean": 93.29,
+          "std": 0.73
+        },
+        "recall": {
+          "mean": 86.6,
+          "std": 1.7
+        },
+        "f1": {
+          "mean": 89.81,
+          "std": 0.78
+        },
+        "false_alarm_rate": {
+          "mean": 1.63,
+          "std": 0.39
+        },
+        "missed_attack_rate": {
+          "mean": 13.4,
+          "std": 1.7
+        },
+        "false_isolation_rate": {
+          "mean": 16.17,
+          "std": 1.58
+        },
+        "attacker_streams_detected": {
+          "mean": 94.28,
+          "std": 1.02
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 4.39,
+          "std": 0.41
+        },
+        "selected": [
+          [
+            0.1,
+            0.6
+          ],
+          [
+            0.2,
+            0.6
+          ],
+          [
+            0.4,
+            0.6
+          ],
+          [
+            0.3,
+            0.7
+          ],
+          [
+            0.1,
+            0.7
+          ]
+        ]
+      }
+    },
+    "Random_Forest": {
+      "classifier_only": {
+        "accuracy": {
+          "mean": 98.69,
+          "std": 0.07
+        },
+        "precision": {
+          "mean": 98.86,
+          "std": 0.38
+        },
+        "recall": {
+          "mean": 94.66,
+          "std": 0.98
+        },
+        "f1": {
+          "mean": 96.71,
+          "std": 0.54
+        },
+        "false_alarm_rate": {
+          "mean": 0.28,
+          "std": 0.1
+        },
+        "missed_attack_rate": {
+          "mean": 5.34,
+          "std": 0.98
+        },
+        "false_isolation_rate": {
+          "mean": 5.63,
+          "std": 1.24
+        },
+        "attacker_streams_detected": {
+          "mean": 97.63,
+          "std": 1.99
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 1.85,
+          "std": 0.12
+        }
+      },
+      "trust_default": {
+        "accuracy": {
+          "mean": 98.6,
+          "std": 0.08
+        },
+        "precision": {
+          "mean": 99.8,
+          "std": 0.19
+        },
+        "recall": {
+          "mean": 93.3,
+          "std": 1.02
+        },
+        "f1": {
+          "mean": 96.44,
+          "std": 0.51
+        },
+        "false_alarm_rate": {
+          "mean": 0.05,
+          "std": 0.05
+        },
+        "missed_attack_rate": {
+          "mean": 6.7,
+          "std": 1.02
+        },
+        "false_isolation_rate": {
+          "mean": 0.71,
+          "std": 0.63
+        },
+        "attacker_streams_detected": {
+          "mean": 96.17,
+          "std": 2.26
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 2.44,
+          "std": 0.13
+        }
+      },
+      "trust_val_selected": {
+        "accuracy": {
+          "mean": 98.79,
+          "std": 0.09
+        },
+        "precision": {
+          "mean": 99.33,
+          "std": 0.47
+        },
+        "recall": {
+          "mean": 94.69,
+          "std": 0.64
+        },
+        "f1": {
+          "mean": 96.95,
+          "std": 0.41
+        },
+        "false_alarm_rate": {
+          "mean": 0.17,
+          "std": 0.12
+        },
+        "missed_attack_rate": {
+          "mean": 5.31,
+          "std": 0.64
+        },
+        "false_isolation_rate": {
+          "mean": 2.63,
+          "std": 1.33
+        },
+        "attacker_streams_detected": {
+          "mean": 97.03,
+          "std": 2.19
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 2.08,
+          "std": 0.26
+        },
+        "selected": [
+          [
+            0.3,
+            0.3
+          ],
+          [
+            0.6,
+            0.5
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      }
+    },
+    "LightGBM": {
+      "classifier_only": {
+        "accuracy": {
+          "mean": 98.69,
+          "std": 0.08
+        },
+        "precision": {
+          "mean": 98.39,
+          "std": 0.63
+        },
+        "recall": {
+          "mean": 95.12,
+          "std": 0.7
+        },
+        "f1": {
+          "mean": 96.72,
+          "std": 0.5
+        },
+        "false_alarm_rate": {
+          "mean": 0.4,
+          "std": 0.13
+        },
+        "missed_attack_rate": {
+          "mean": 4.88,
+          "std": 0.7
+        },
+        "false_isolation_rate": {
+          "mean": 8.14,
+          "std": 1.42
+        },
+        "attacker_streams_detected": {
+          "mean": 97.24,
+          "std": 2.21
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 1.77,
+          "std": 0.1
+        }
+      },
+      "trust_default": {
+        "accuracy": {
+          "mean": 98.74,
+          "std": 0.14
+        },
+        "precision": {
+          "mean": 99.61,
+          "std": 0.35
+        },
+        "recall": {
+          "mean": 94.17,
+          "std": 0.88
+        },
+        "f1": {
+          "mean": 96.81,
+          "std": 0.48
+        },
+        "false_alarm_rate": {
+          "mean": 0.09,
+          "std": 0.08
+        },
+        "missed_attack_rate": {
+          "mean": 5.83,
+          "std": 0.88
+        },
+        "false_isolation_rate": {
+          "mean": 1.13,
+          "std": 0.84
+        },
+        "attacker_streams_detected": {
+          "mean": 96.46,
+          "std": 2.21
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 2.31,
+          "std": 0.1
+        }
+      },
+      "trust_val_selected": {
+        "accuracy": {
+          "mean": 98.88,
+          "std": 0.08
+        },
+        "precision": {
+          "mean": 99.11,
+          "std": 0.4
+        },
+        "recall": {
+          "mean": 95.33,
+          "std": 0.63
+        },
+        "f1": {
+          "mean": 97.18,
+          "std": 0.41
+        },
+        "false_alarm_rate": {
+          "mean": 0.22,
+          "std": 0.09
+        },
+        "missed_attack_rate": {
+          "mean": 4.67,
+          "std": 0.63
+        },
+        "false_isolation_rate": {
+          "mean": 3.6,
+          "std": 1.15
+        },
+        "attacker_streams_detected": {
+          "mean": 96.83,
+          "std": 2.54
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 2.0,
+          "std": 0.25
+        },
+        "selected": [
+          [
+            0.4,
+            0.4
+          ],
+          [
+            0.8,
+            0.5
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      }
+    },
+    "Decision_Tree": {
+      "classifier_only": {
+        "accuracy": {
+          "mean": 98.37,
+          "std": 0.15
+        },
+        "precision": {
+          "mean": 97.34,
+          "std": 0.78
+        },
+        "recall": {
+          "mean": 94.58,
+          "std": 0.84
+        },
+        "f1": {
+          "mean": 95.94,
+          "std": 0.56
+        },
+        "false_alarm_rate": {
+          "mean": 0.67,
+          "std": 0.21
+        },
+        "missed_attack_rate": {
+          "mean": 5.42,
+          "std": 0.84
+        },
+        "false_isolation_rate": {
+          "mean": 13.53,
+          "std": 2.35
+        },
+        "attacker_streams_detected": {
+          "mean": 97.72,
+          "std": 2.09
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 1.82,
+          "std": 0.13
+        }
+      },
+      "trust_default": {
+        "accuracy": {
+          "mean": 98.59,
+          "std": 0.13
+        },
+        "precision": {
+          "mean": 99.41,
+          "std": 0.28
+        },
+        "recall": {
+          "mean": 93.64,
+          "std": 1.0
+        },
+        "f1": {
+          "mean": 96.44,
+          "std": 0.51
+        },
+        "false_alarm_rate": {
+          "mean": 0.14,
+          "std": 0.07
+        },
+        "missed_attack_rate": {
+          "mean": 6.36,
+          "std": 1.0
+        },
+        "false_isolation_rate": {
+          "mean": 3.09,
+          "std": 1.26
+        },
+        "attacker_streams_detected": {
+          "mean": 95.97,
+          "std": 2.51
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 2.35,
+          "std": 0.11
+        }
+      },
+      "trust_val_selected": {
+        "accuracy": {
+          "mean": 98.75,
+          "std": 0.11
+        },
+        "precision": {
+          "mean": 98.8,
+          "std": 0.37
+        },
+        "recall": {
+          "mean": 94.95,
+          "std": 0.93
+        },
+        "f1": {
+          "mean": 96.84,
+          "std": 0.59
+        },
+        "false_alarm_rate": {
+          "mean": 0.29,
+          "std": 0.07
+        },
+        "missed_attack_rate": {
+          "mean": 5.05,
+          "std": 0.93
+        },
+        "false_isolation_rate": {
+          "mean": 5.8,
+          "std": 1.25
+        },
+        "attacker_streams_detected": {
+          "mean": 96.93,
+          "std": 2.37
+        },
+        "mean_detection_delay_msgs": {
+          "mean": 2.08,
+          "std": 0.23
+        },
+        "selected": [
+          [
+            0.9,
+            0.5
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            0.9,
+            0.5
+          ],
+          [
+            0.6,
+            0.5
+          ]
+        ]
+      }
+    }
+  },
+  "selected": {
+    "model": "Random_Forest",
+    "alpha": 0.9,
+    "T_block": 0.5,
+    "rule": "maximum mean validation F1 over seeds",
+    "test": {
+      "accuracy": {
+        "mean": 98.85,
+        "std": 0.13
+      },
+      "precision": {
+        "mean": 99.3,
+        "std": 0.47
+      },
+      "recall": {
+        "mean": 95.0,
+        "std": 1.06
+      },
+      "f1": {
+        "mean": 97.1,
+        "std": 0.6
+      },
+      "false_alarm_rate": {
+        "mean": 0.17,
+        "std": 0.12
+      },
+      "missed_attack_rate": {
+        "mean": 5.0,
+        "std": 1.06
+      },
+      "false_isolation_rate": {
+        "mean": 2.57,
+        "std": 1.38
+      },
+      "attacker_streams_detected": {
+        "mean": 96.65,
+        "std": 2.12
+      },
+      "mean_detection_delay_msgs": {
+        "mean": 2.2,
+        "std": 0.16
+      }
+    },
+    "test_classifier_only": {
+      "accuracy": {
+        "mean": 98.69,
+        "std": 0.07
+      },
+      "precision": {
+        "mean": 98.86,
+        "std": 0.38
+      },
+      "recall": {
+        "mean": 94.66,
+        "std": 0.98
+      },
+      "f1": {
+        "mean": 96.71,
+        "std": 0.54
+      },
+      "false_alarm_rate": {
+        "mean": 0.28,
+        "std": 0.1
+      },
+      "missed_attack_rate": {
+        "mean": 5.34,
+        "std": 0.98
+      },
+      "false_isolation_rate": {
+        "mean": 5.63,
+        "std": 1.24
+      },
+      "attacker_streams_detected": {
+        "mean": 97.63,
+        "std": 1.99
+      },
+      "mean_detection_delay_msgs": {
+        "mean": 1.85,
+        "std": 0.12
+      }
+    }
+  },
+  "Random_Forest_alpha_sweep_at_T0.4_test": {
+    "0.1": {
+      "accuracy": 98.7,
+      "precision": 99.49,
+      "recall": 94.08,
+      "f1": 96.71,
+      "false_alarm_rate": 0.13,
+      "missed_attack_rate": 5.92,
+      "false_isolation_rate": 2.28,
+      "attacker_streams_detected": 97.34,
+      "mean_detection_delay_msgs": 1.91
+    },
+    "0.2": {
+      "accuracy": 98.71,
+      "precision": 99.55,
+      "recall": 94.12,
+      "f1": 96.75,
+      "false_alarm_rate": 0.11,
+      "missed_attack_rate": 5.88,
+      "false_isolation_rate": 1.94,
+      "attacker_streams_detected": 97.34,
+      "mean_detection_delay_msgs": 1.92
+    },
+    "0.3": {
+      "accuracy": 98.73,
+      "precision": 99.59,
+      "recall": 94.15,
+      "f1": 96.79,
+      "false_alarm_rate": 0.1,
+      "missed_attack_rate": 5.85,
+      "false_isolation_rate": 1.61,
+      "attacker_streams_detected": 97.24,
+      "mean_detection_delay_msgs": 1.94
+    },
+    "0.4": {
+      "accuracy": 98.74,
+      "precision": 99.67,
+      "recall": 94.14,
+      "f1": 96.82,
+      "false_alarm_rate": 0.08,
+      "missed_attack_rate": 5.86,
+      "false_isolation_rate": 1.27,
+      "attacker_streams_detected": 97.24,
+      "mean_detection_delay_msgs": 1.98
+    },
+    "0.5": {
+      "accuracy": 98.69,
+      "precision": 99.71,
+      "recall": 93.82,
+      "f1": 96.67,
+      "false_alarm_rate": 0.07,
+      "missed_attack_rate": 6.18,
+      "false_isolation_rate": 1.12,
+      "attacker_streams_detected": 96.75,
+      "mean_detection_delay_msgs": 2.16
+    },
+    "0.6": {
+      "accuracy": 98.67,
+      "precision": 99.75,
+      "recall": 93.71,
+      "f1": 96.63,
+      "false_alarm_rate": 0.06,
+      "missed_attack_rate": 6.29,
+      "false_isolation_rate": 0.9,
+      "attacker_streams_detected": 96.56,
+      "mean_detection_delay_msgs": 2.26
+    },
+    "0.7": {
+      "accuracy": 98.6,
+      "precision": 99.8,
+      "recall": 93.3,
+      "f1": 96.44,
+      "false_alarm_rate": 0.05,
+      "missed_attack_rate": 6.7,
+      "false_isolation_rate": 0.71,
+      "attacker_streams_detected": 96.17,
+      "mean_detection_delay_msgs": 2.44
+    },
+    "0.8": {
+      "accuracy": 98.24,
+      "precision": 99.84,
+      "recall": 91.48,
+      "f1": 95.48,
+      "false_alarm_rate": 0.04,
+      "missed_attack_rate": 8.52,
+      "false_isolation_rate": 0.49,
+      "attacker_streams_detected": 94.38,
+      "mean_detection_delay_msgs": 3.26
+    },
+    "0.9": {
+      "accuracy": 97.7,
+      "precision": 99.98,
+      "recall": 88.69,
+      "f1": 93.99,
+      "false_alarm_rate": 0.01,
+      "missed_attack_rate": 11.31,
+      "false_isolation_rate": 0.05,
+      "attacker_streams_detected": 92.04,
+      "mean_detection_delay_msgs": 4.55
+    }
+  },
+  "Random_Forest_threshold_sweep_at_alpha0.7_test": {
+    "0.2": {
+      "accuracy": 97.11,
+      "precision": 100.0,
+      "recall": 85.78,
+      "f1": 92.33,
+      "false_alarm_rate": 0.0,
+      "missed_attack_rate": 14.22,
+      "false_isolation_rate": 0.0,
+      "attacker_streams_detected": 91.07,
+      "mean_detection_delay_msgs": 4.73
+    },
+    "0.3": {
+      "accuracy": 97.99,
+      "precision": 99.95,
+      "recall": 90.15,
+      "f1": 94.79,
+      "false_alarm_rate": 0.01,
+      "missed_attack_rate": 9.85,
+      "false_isolation_rate": 0.27,
+      "attacker_streams_detected": 93.61,
+      "mean_detection_delay_msgs": 3.48
+    },
+    "0.4": {
+      "accuracy": 98.6,
+      "precision": 99.8,
+      "recall": 93.3,
+      "f1": 96.44,
+      "false_alarm_rate": 0.05,
+      "missed_attack_rate": 6.7,
+      "false_isolation_rate": 0.71,
+      "attacker_streams_detected": 96.17,
+      "mean_detection_delay_msgs": 2.44
+    },
+    "0.5": {
+      "accuracy": 98.83,
+      "precision": 99.28,
+      "recall": 94.9,
+      "f1": 97.04,
+      "false_alarm_rate": 0.18,
+      "missed_attack_rate": 5.1,
+      "false_isolation_rate": 2.91,
+      "attacker_streams_detected": 97.04,
+      "mean_detection_delay_msgs": 2.08
+    },
+    "0.6": {
+      "accuracy": 98.5,
+      "precision": 96.37,
+      "recall": 96.22,
+      "f1": 96.3,
+      "false_alarm_rate": 0.93,
+      "missed_attack_rate": 3.78,
+      "false_isolation_rate": 22.16,
+      "attacker_streams_detected": 99.22,
+      "mean_detection_delay_msgs": 1.6
+    },
+    "0.7": {
+      "accuracy": 96.52,
+      "precision": 86.98,
+      "recall": 97.52,
+      "f1": 91.95,
+      "false_alarm_rate": 3.75,
+      "missed_attack_rate": 2.48,
+      "false_isolation_rate": 100.0,
+      "attacker_streams_detected": 100.0,
+      "mean_detection_delay_msgs": 1.0
+    }
+  }
+}

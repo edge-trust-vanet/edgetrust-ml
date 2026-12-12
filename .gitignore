@@ -13,3 +13,10 @@ data/raw_veremi/
 .vscode/
 .DS_Store
 
+
+# generated artifacts (regenerate with scripts/)
+cpp/bench
+cpp/bench.o
+cpp/edgetrust_models.h
+data/raw_veremi/
+data/veremi_extracted.csv
