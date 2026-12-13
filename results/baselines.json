@@ -1,0 +1,623 @@
+{
+ "seeds": [
+  42,
+  7,
+  1234,
+  2024,
+  31337
+ ],
+ "split": "trajectory-disjoint 70/15/15 (splits.group_split)",
+ "note": "Our re-implementations of the detection paradigm of each cited work; not the original code.",
+ "summary": {
+  "PKI only": {
+   "accuracy": {
+    "mean": 79.42,
+    "std": 2.1
+   },
+   "precision": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "recall": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "f1": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "fpr": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "attacker_streams_detected": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "mean_detection_delay_msgs": null,
+   "benign_streams_flagged": {
+    "mean": 0.0,
+    "std": 0.0
+   }
+  },
+  "Plausibility + k-NN": {
+   "accuracy": {
+    "mean": 95.72,
+    "std": 0.4
+   },
+   "precision": {
+    "mean": 97.8,
+    "std": 0.45
+   },
+   "recall": {
+    "mean": 80.81,
+    "std": 2.43
+   },
+   "f1": {
+    "mean": 88.48,
+    "std": 1.6
+   },
+   "fpr": {
+    "mean": 0.47,
+    "std": 0.1
+   },
+   "attacker_streams_detected": {
+    "mean": 94.79,
+    "std": 2.62
+   },
+   "mean_detection_delay_msgs": {
+    "mean": 2.61,
+    "std": 0.12
+   },
+   "benign_streams_flagged": {
+    "mean": 13.17,
+    "std": 1.62
+   }
+  },
+  "Random Forest on plausibility checks": {
+   "accuracy": {
+    "mean": 96.28,
+    "std": 0.39
+   },
+   "precision": {
+    "mean": 93.57,
+    "std": 1.09
+   },
+   "recall": {
+    "mean": 87.84,
+    "std": 1.47
+   },
+   "f1": {
+    "mean": 90.61,
+    "std": 1.16
+   },
+   "fpr": {
+    "mean": 1.57,
+    "std": 0.34
+   },
+   "attacker_streams_detected": {
+    "mean": 98.61,
+    "std": 1.09
+   },
+   "mean_detection_delay_msgs": {
+    "mean": 1.99,
+    "std": 0.2
+   },
+   "benign_streams_flagged": {
+    "mean": 18.18,
+    "std": 2.96
+   }
+  },
+  "Beta trust only": {
+   "accuracy": {
+    "mean": 93.69,
+    "std": 0.56
+   },
+   "precision": {
+    "mean": 100.0,
+    "std": 0.0
+   },
+   "recall": {
+    "mean": 69.19,
+    "std": 1.99
+   },
+   "f1": {
+    "mean": 81.77,
+    "std": 1.37
+   },
+   "fpr": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "attacker_streams_detected": {
+    "mean": 77.84,
+    "std": 4.89
+   },
+   "mean_detection_delay_msgs": {
+    "mean": 4.76,
+    "std": 1.01
+   },
+   "benign_streams_flagged": {
+    "mean": 0.0,
+    "std": 0.0
+   }
+  },
+  "MLP": {
+   "accuracy": {
+    "mean": 98.36,
+    "std": 0.12
+   },
+   "precision": {
+    "mean": 98.86,
+    "std": 0.35
+   },
+   "recall": {
+    "mean": 92.99,
+    "std": 1.35
+   },
+   "f1": {
+    "mean": 95.83,
+    "std": 0.64
+   },
+   "fpr": {
+    "mean": 0.28,
+    "std": 0.1
+   },
+   "attacker_streams_detected": {
+    "mean": 97.24,
+    "std": 1.83
+   },
+   "mean_detection_delay_msgs": {
+    "mean": 2.19,
+    "std": 0.28
+   },
+   "benign_streams_flagged": {
+    "mean": 5.8,
+    "std": 1.86
+   }
+  },
+  "Kinematic rule only (Tier 1)": {
+   "accuracy": {
+    "mean": 94.19,
+    "std": 0.56
+   },
+   "precision": {
+    "mean": 100.0,
+    "std": 0.01
+   },
+   "recall": {
+    "mean": 71.71,
+    "std": 1.39
+   },
+   "f1": {
+    "mean": 83.52,
+    "std": 0.95
+   },
+   "fpr": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "attacker_streams_detected": {
+    "mean": 84.0,
+    "std": 2.88
+   },
+   "mean_detection_delay_msgs": {
+    "mean": 2.97,
+    "std": 0.44
+   },
+   "benign_streams_flagged": {
+    "mean": 0.02,
+    "std": 0.05
+   }
+  },
+  "EdgeTrust (RF + EMA trust)": {
+   "accuracy": {
+    "mean": 98.85,
+    "std": 0.12
+   },
+   "precision": {
+    "mean": 99.3,
+    "std": 0.43
+   },
+   "recall": {
+    "mean": 95.0,
+    "std": 0.95
+   },
+   "f1": {
+    "mean": 97.1,
+    "std": 0.53
+   },
+   "fpr": {
+    "mean": 0.17,
+    "std": 0.11
+   },
+   "attacker_streams_detected": {
+    "mean": 96.65,
+    "std": 1.9
+   },
+   "mean_detection_delay_msgs": {
+    "mean": 2.2,
+    "std": 0.14
+   },
+   "benign_streams_flagged": {
+    "mean": 2.57,
+    "std": 1.24
+   }
+  }
+ },
+ "per_seed": {
+  "42": {
+   "PKI only": {
+    "accuracy": 79.31006361115642,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fpr": 0.0,
+    "attacker_streams_detected": 0.0,
+    "mean_detection_delay_msgs": null,
+    "benign_streams_flagged": 0.0
+   },
+   "Plausibility + k-NN": {
+    "accuracy": 94.92198118849562,
+    "precision": 97.1278516330215,
+    "recall": 77.75587964787806,
+    "f1": 86.36894337419731,
+    "fpr": 0.5998286203941731,
+    "attacker_streams_detected": 91.0891089108911,
+    "mean_detection_delay_msgs": 2.4347826086956523,
+    "benign_streams_flagged": 15.121951219512194
+   },
+   "Random Forest on plausibility checks": {
+    "accuracy": 95.68585875061164,
+    "precision": 92.1612541993281,
+    "recall": 86.5063723558008,
+    "f1": 89.24432395798034,
+    "fpr": 1.9194515852613538,
+    "attacker_streams_detected": 98.51485148514851,
+    "mean_detection_delay_msgs": 1.7738693467336684,
+    "benign_streams_flagged": 20.0
+   },
+   "Beta trust only": {
+    "accuracy": 93.38063393682378,
+    "precision": 100.0,
+    "recall": 68.00683221652871,
+    "f1": 80.95722217877531,
+    "fpr": 0.0,
+    "attacker_streams_detected": 70.29702970297029,
+    "mean_detection_delay_msgs": 3.7183098591549295,
+    "benign_streams_flagged": 0.0
+   },
+   "MLP": {
+    "accuracy": 98.47496330125591,
+    "precision": 98.58048511576627,
+    "recall": 93.98239390356063,
+    "f1": 96.22654200578462,
+    "fpr": 0.35304198800342756,
+    "attacker_streams_detected": 94.05940594059405,
+    "mean_detection_delay_msgs": 1.7947368421052632,
+    "benign_streams_flagged": 6.829268292682928
+   },
+   "Kinematic rule only (Tier 1)": {
+    "accuracy": 93.63888435817974,
+    "precision": 100.0,
+    "recall": 69.25502562081198,
+    "f1": 81.83511877037726,
+    "fpr": 0.0,
+    "attacker_streams_detected": 79.20792079207921,
+    "mean_detection_delay_msgs": 2.7,
+    "benign_streams_flagged": 0.0
+   },
+   "EdgeTrust (RF + EMA trust)": {
+    "accuracy": 98.93709563420867,
+    "precision": 99.64246424642465,
+    "recall": 95.20430955196426,
+    "f1": 97.37284149701001,
+    "fpr": 0.08911739502999143,
+    "attacker_streams_detected": 93.56435643564357,
+    "mean_detection_delay_msgs": 1.9788359788359788,
+    "benign_streams_flagged": 1.707317073170732
+   }
+  },
+  "7": {
+   "PKI only": {
+    "accuracy": 76.82875784808569,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fpr": 0.0,
+    "attacker_streams_detected": 0.0,
+    "mean_detection_delay_msgs": null,
+    "benign_streams_flagged": 0.0
+   },
+   "Plausibility + k-NN": {
+    "accuracy": 95.90299150560138,
+    "precision": 98.48541744899237,
+    "recall": 83.60429284879396,
+    "f1": 90.4367816091954,
+    "fpr": 0.3877707986155621,
+    "attacker_streams_detected": 98.06763285024155,
+    "mean_detection_delay_msgs": 2.6600985221674875,
+    "benign_streams_flagged": 12.029161603888214
+   },
+   "Random Forest on plausibility checks": {
+    "accuracy": 95.97193155238213,
+    "precision": 92.98905230565077,
+    "recall": 89.3528849218999,
+    "f1": 91.13471334128101,
+    "fpr": 2.0317907960517885,
+    "attacker_streams_detected": 100.0,
+    "mean_detection_delay_msgs": 1.8840579710144927,
+    "benign_streams_flagged": 21.142162818955043
+   },
+   "Beta trust only": {
+    "accuracy": 92.83515942385819,
+    "precision": 100.0,
+    "recall": 69.07873764743385,
+    "f1": 81.71191553544494,
+    "fpr": 0.0,
+    "attacker_streams_detected": 82.6086956521739,
+    "mean_detection_delay_msgs": 6.333333333333333,
+    "benign_streams_flagged": 0.0
+   },
+   "MLP": {
+    "accuracy": 98.50547827157455,
+    "precision": 98.6839194868392,
+    "recall": 94.81457868451811,
+    "f1": 96.71056196824365,
+    "fpr": 0.3813613639277016,
+    "attacker_streams_detected": 98.55072463768117,
+    "mean_detection_delay_msgs": 2.0833333333333335,
+    "benign_streams_flagged": 7.897934386391252
+   },
+   "Kinematic rule only (Tier 1)": {
+    "accuracy": 93.64274282900406,
+    "precision": 100.0,
+    "recall": 72.56402082669217,
+    "f1": 84.10098522167488,
+    "fpr": 0.0,
+    "attacker_streams_detected": 85.5072463768116,
+    "mean_detection_delay_msgs": 3.0508474576271185,
+    "benign_streams_flagged": 0.0
+   },
+   "EdgeTrust (RF + EMA trust)": {
+    "accuracy": 99.03483934506956,
+    "precision": 99.31109896118097,
+    "recall": 96.50409095739029,
+    "f1": 97.88747574908385,
+    "fpr": 0.2018971926676067,
+    "attacker_streams_detected": 98.55072463768117,
+    "mean_detection_delay_msgs": 2.1519607843137254,
+    "benign_streams_flagged": 2.67314702308627
+   }
+  },
+  "1234": {
+   "PKI only": {
+    "accuracy": 79.61438929429045,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fpr": 0.0,
+    "attacker_streams_detected": 0.0,
+    "mean_detection_delay_msgs": null,
+    "benign_streams_flagged": 0.0
+   },
+   "Plausibility + k-NN": {
+    "accuracy": 95.91774881682326,
+    "precision": 97.98270893371757,
+    "recall": 81.65599268069533,
+    "f1": 89.07741251325557,
+    "fpr": 0.4304664851093736,
+    "attacker_streams_detected": 94.7867298578199,
+    "mean_detection_delay_msgs": 2.67,
+    "benign_streams_flagged": 13.086419753086421
+   },
+   "Random Forest on plausibility checks": {
+    "accuracy": 96.46329237870981,
+    "precision": 94.08320117116018,
+    "recall": 88.19762122598354,
+    "f1": 91.04539283395313,
+    "fpr": 1.4202465665173212,
+    "attacker_streams_detected": 98.10426540284361,
+    "mean_detection_delay_msgs": 2.318840579710145,
+    "benign_streams_flagged": 20.37037037037037
+   },
+   "Beta trust only": {
+    "accuracy": 93.67729000069941,
+    "precision": 100.0,
+    "recall": 68.98444647758463,
+    "f1": 81.64591229020033,
+    "fpr": 0.0,
+    "attacker_streams_detected": 78.19905213270142,
+    "mean_detection_delay_msgs": 5.460606060606061,
+    "benign_streams_flagged": 0.0
+   },
+   "MLP": {
+    "accuracy": 98.18618422586437,
+    "precision": 98.47857838364168,
+    "recall": 92.532021957914,
+    "f1": 95.4127358490566,
+    "fpr": 0.3660429295147735,
+    "attacker_streams_detected": 98.10426540284361,
+    "mean_detection_delay_msgs": 2.473429951690821,
+    "benign_streams_flagged": 7.037037037037037
+   },
+   "Kinematic rule only (Tier 1)": {
+    "accuracy": 94.3370713169981,
+    "precision": 100.0,
+    "recall": 72.22095150960659,
+    "f1": 83.87011089713793,
+    "fpr": 0.0,
+    "attacker_streams_detected": 85.30805687203792,
+    "mean_detection_delay_msgs": 3.772222222222222,
+    "benign_streams_flagged": 0.0
+   },
+   "EdgeTrust (RF + EMA trust)": {
+    "accuracy": 98.68743151563191,
+    "precision": 98.51737634918753,
+    "recall": 94.99085086916743,
+    "f1": 96.72197962154296,
+    "fpr": 0.3660429295147735,
+    "attacker_streams_detected": 98.10426540284361,
+    "mean_detection_delay_msgs": 2.396135265700483,
+    "benign_streams_flagged": 4.938271604938271
+   }
+  },
+  "2024": {
+   "PKI only": {
+    "accuracy": 83.13671061762665,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fpr": 0.0,
+    "attacker_streams_detected": 0.0,
+    "mean_detection_delay_msgs": null,
+    "benign_streams_flagged": 0.0
+   },
+   "Plausibility + k-NN": {
+    "accuracy": 96.00971547536433,
+    "precision": 97.78085991678225,
+    "recall": 78.11016144349477,
+    "f1": 86.84557853057633,
+    "fpr": 0.35957364838833955,
+    "attacker_streams_detected": 92.78350515463917,
+    "mean_detection_delay_msgs": 2.7666666666666666,
+    "benign_streams_flagged": 10.830324909747292
+   },
+   "Random Forest on plausibility checks": {
+    "accuracy": 96.55154006299045,
+    "precision": 93.22325421396629,
+    "recall": 85.7866413421969,
+    "f1": 89.35047807451369,
+    "fpr": 1.264928727366123,
+    "attacker_streams_detected": 96.90721649484536,
+    "mean_detection_delay_msgs": 2.1117021276595747,
+    "benign_streams_flagged": 15.884476534296029
+   },
+   "Beta trust only": {
+    "accuracy": 94.43762344525703,
+    "precision": 100.0,
+    "recall": 67.01487812598924,
+    "f1": 80.25018953752843,
+    "fpr": 0.0,
+    "attacker_streams_detected": 74.74226804123711,
+    "mean_detection_delay_msgs": 4.475862068965517,
+    "benign_streams_flagged": 0.0
+   },
+   "MLP": {
+    "accuracy": 98.33715902418193,
+    "precision": 99.20511491273544,
+    "recall": 90.86736308958531,
+    "f1": 94.85336637752994,
+    "fpr": 0.1476820341594966,
+    "attacker_streams_detected": 96.3917525773196,
+    "mean_detection_delay_msgs": 2.5454545454545454,
+    "benign_streams_flagged": 3.0084235860409145
+   },
+   "Kinematic rule only (Tier 1)": {
+    "accuracy": 95.14760049111194,
+    "precision": 100.0,
+    "recall": 71.22507122507122,
+    "f1": 83.19467554076539,
+    "fpr": 0.0,
+    "attacker_streams_detected": 82.4742268041237,
+    "mean_detection_delay_msgs": 2.825,
+    "benign_streams_flagged": 0.0
+   },
+   "EdgeTrust (RF + EMA trust)": {
+    "accuracy": 98.80158009929002,
+    "precision": 99.31104016131742,
+    "recall": 93.54226020892688,
+    "f1": 96.34037003830792,
+    "fpr": 0.13162963914216,
+    "attacker_streams_detected": 95.36082474226805,
+    "mean_detection_delay_msgs": 2.2756756756756755,
+    "benign_streams_flagged": 1.8050541516245486
+   }
+  },
+  "31337": {
+   "PKI only": {
+    "accuracy": 78.23163276647772,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fpr": 0.0,
+    "attacker_streams_detected": 0.0,
+    "mean_detection_delay_msgs": null,
+    "benign_streams_flagged": 0.0
+   },
+   "Plausibility + k-NN": {
+    "accuracy": 95.84028009336446,
+    "precision": 97.61081893313298,
+    "recall": 82.92060250191473,
+    "f1": 89.66802401822072,
+    "fpr": 0.5647510122895504,
+    "attacker_streams_detected": 97.22222222222221,
+    "mean_detection_delay_msgs": 2.4952380952380953,
+    "benign_streams_flagged": 14.764267990074442
+   },
+   "Random Forest on plausibility checks": {
+    "accuracy": 96.7461376014227,
+    "precision": 95.38210053126276,
+    "recall": 89.37962726576461,
+    "f1": 92.2833607907743,
+    "fpr": 1.20409178091923,
+    "attacker_streams_detected": 99.53703703703704,
+    "mean_detection_delay_msgs": 1.8558139534883722,
+    "benign_streams_flagged": 13.523573200992555
+   },
+   "Beta trust only": {
+    "accuracy": 94.09525397354673,
+    "precision": 100.0,
+    "recall": 72.87464896604544,
+    "f1": 84.30923724433286,
+    "fpr": 0.0,
+    "attacker_streams_detected": 83.33333333333334,
+    "mean_detection_delay_msgs": 3.7888888888888888,
+    "benign_streams_flagged": 0.0
+   },
+   "MLP": {
+    "accuracy": 98.29665444036901,
+    "precision": 99.35748462064251,
+    "recall": 92.77508297166199,
+    "f1": 95.95352828569543,
+    "fpr": 0.16693897847552744,
+    "attacker_streams_detected": 99.07407407407408,
+    "mean_detection_delay_msgs": 2.042056074766355,
+    "benign_streams_flagged": 4.218362282878412
+   },
+   "Kinematic rule only (Tier 1)": {
+    "accuracy": 94.18139379793264,
+    "precision": 99.98258446534308,
+    "recall": 73.2831248404391,
+    "f1": 84.57572186210959,
+    "fpr": 0.0035518931590537758,
+    "attacker_streams_detected": 87.5,
+    "mean_detection_delay_msgs": 2.507936507936508,
+    "benign_streams_flagged": 0.12406947890818859
+   },
+   "EdgeTrust (RF + EMA trust)": {
+    "accuracy": 98.79959986662222,
+    "precision": 99.71789360558839,
+    "recall": 94.75363798825633,
+    "f1": 97.1724047650216,
+    "fpr": 0.07458975634012929,
+    "attacker_streams_detected": 97.68518518518519,
+    "mean_detection_delay_msgs": 2.1800947867298577,
+    "benign_streams_flagged": 1.7369727047146404
+   }
+  }
+ },
+ "model_size_kb_seed42": {
+  "Plausibility + k-NN": 5072.482421875,
+  "Random Forest on plausibility checks": 29417.916015625,
+  "MLP": 75.5244140625,
+  "EdgeTrust (RF + EMA trust)": 24887.2998046875
+ },
+ "python_single_row_us_seed42": {
+  "Plausibility + k-NN": 414.82740500214277,
+  "Random Forest on plausibility checks": 24799.75034499148,
+  "MLP": 54.496124994329875,
+  "EdgeTrust (RF + EMA trust)": 24796.974589989986,
+  "Kinematic rule only (Tier 1)": 11.335244800102373
+ }
+}
